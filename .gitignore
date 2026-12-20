@@ -5,3 +5,6 @@ data.sqlite-*
 server-out.log
 server-err.log
 *.log
+
+server.pid
+
