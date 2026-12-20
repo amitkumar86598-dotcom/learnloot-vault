@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin — LearnLoot Vault</title>
+<style>
+:root{--bg:#0f1115;--card:#1a1d24;--line:#2e3342;--ink:#f1f3f8;--muted:#9aa3b5;--accent:#ffb703;--green:#2ecc71}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:'Segoe UI',system-ui,sans-serif;margin:0}
+.wrap{max-width:1000px;margin:auto;padding:20px 16px}
+h1{font-size:24px} h2{font-size:19px;margin:22px 0 10px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:14px}
+input,textarea,select{width:100%;background:#232733;border:1px solid var(--line);border-radius:10px;color:var(--ink);padding:11px;margin-bottom:10px;font-size:15px}
+button{background:var(--accent);color:#111;border:none;font-weight:900;padding:12px 18px;border-radius:10px;cursor:pointer}
+button.sec{background:#232733;color:var(--ink);border:1px solid var(--line)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{border-bottom:1px solid var(--line);padding:9px 8px;text-align:left;vertical-align:top}
+th{color:var(--muted)}
+.row{display:flex;gap:10px;flex-wrap:wrap}.row>*{flex:1;min-width:140px}
+.err{background:#ff5d8f26;color:#ff8fb0;border:1px solid #ff5d8f66;padding:10px;border-radius:10px;margin-bottom:12px;display:none}
+.ok{background:#2ecc7126;color:#7fe6a8;border:1px solid #2ecc7166;padding:10px;border-radius:10px;margin-bottom:12px;display:none}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+@media(max-width:600px){.grid2{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>🛠️ LearnLoot Vault — Admin</h1>
+  <div class="err" id="err"></div><div class="ok" id="ok"></div>
+
+  <div class="card" id="loginCard">
+    <h2>Admin Login</h2>
+    <p style="color:var(--muted);font-size:14px;margin-bottom:12px">First time? Create the admin with <b>Bootstrap</b> (use the ADMIN_EMAIL address), then sign in.</p>
+    <input id="aEmail" type="email" placeholder="Admin email">
+    <input id="aPass" type="password" placeholder="Password (10+ chars for bootstrap)">
+    <div class="row">
+      <button onclick="bootstrap()">1) 1) Create Admin</button>
+      <button class="sec" onclick="login()">2) 2) Sign In</button>
+    </div>
+  </div>
+
+  <div id="panel" style="display:none">
+    <div class="card">
+      <h2>📊 Stats</h2>
+      <div id="stats" style="color:var(--muted)">Loading...</div>
+      <button class="sec" style="margin-top:10px" onclick="loadAll()">Refresh</button>
+      <button class="sec" onclick="logout()">Logout</button>
+    </div>
+
+    <div class="card">
+      <h2>➕ Naya Product</h2>
+      <form id="pForm" onsubmit="return createProduct(event)">
+        <div class="grid2">
+          <input id="pName" placeholder="Product naam" required>
+          <input id="pSlug" placeholder="slug-jaise-ml-course" required>
+          <input id="pPrice" type="number" min="1" placeholder="Price in INR (whole rupees)" required>
+          <input id="pMrp" type="number" min="1" placeholder="MRP INR" required>
+          <select id="pCurrency"><option value="INR">INR</option><option value="USD">USD (enter INR = $ × 83)</option></select>
+          <input id="pTag" placeholder="Tag (e.g. BESTSELLER)">
+          <input id="pEmoji" placeholder="Emoji (e.g. 🚀)">
+          <input id="pHours" placeholder="Hours (e.g. 5 hours)">
+          <input id="pLessons" placeholder="Lessons (e.g. 40 lessons)">
+          <input id="pSort" type="number" value="99" placeholder="Sort order">
+        </div>
+        <input id="pGrad" value="linear-gradient(135deg,#4cc9f0,#4361ee)" placeholder="Gradient CSS">
+        <textarea id="pDesc" rows="3" placeholder="Description"></textarea>
+        <input id="pUrl" placeholder="Download URL (asli file ka link)" required>
+        <button type="submit">Product Banao</button>
+      </form>
+    </div>
+
+    <div class="card">
+      <h2>📦 Products</h2>
+      <div style="overflow:auto"><table><thead><tr><th>ID</th><th>Name</th><th>Price</th><th>Active</th><th></th></tr></thead><tbody id="prodRows"></tbody></table></div>
+    </div>
+
+    <div class="card">
+      <h2>🧾 Recent Orders</h2>
+      <div style="overflow:auto"><table><thead><tr><th>Ref</th><th>Email</th><th>Total</th><th>Status</th><th>Date</th></tr></thead><tbody id="ordRows"></tbody></table></div>
+    </div>
+  </div>
+</div>
+<script>
+const $ = id => document.getElementById(id);
+function token(){ return localStorage.getItem("llv_admin_token") || ""; }
+function showErr(m){ const e=$("err"); e.textContent=m; e.style.display="block"; $("ok").style.display="none"; }
+function showOk(m){ const e=$("ok"); e.textContent=m; e.style.display="block"; $("err").style.display="none"; }
+async function bootstrap(){
+  const email=$("aEmail").value.trim(), password=$("aPass").value;
+  const res=await fetch("/api/admin/bootstrap",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({email,password})});
+  const d=await res.json(); if(!res.ok) return showErr(d.error||"Fail"); showOk(d.message||"Admin ban gaya");
+}
+async function login(){
+  const email=$("aEmail").value.trim(), password=$("aPass").value;
+  const res=await fetch("/api/admin/login",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({email,password})});
+  const d=await res.json(); if(!res.ok) return showErr(d.error||"Fail");
+  localStorage.setItem("llv_admin_token", d.token);
+  $("panel").style.display="block"; $("loginCard").style.display="none";
+  showOk("Signed in"); loadAll();
+}
+function logout(){ localStorage.removeItem("llv_admin_token"); location.reload(); }
+async function api(path, opts={}){
+  const res=await fetch(path,{headers:{"Content-Type":"application/json","Authorization":"Bearer "+token()},...opts});
+  const d=await res.json().catch(()=>({}));
+  if(!res.ok) throw new Error(d.error||("HTTP "+res.status));
+  return d;
+}
+async function loadAll(){
+  try{
+    const s=await api("/api/admin/stats");
+    $("stats").innerHTML=`Users: <b>${s.users}</b> · Paid orders: <b>${s.paidOrders}</b> · Revenue: <b>₹${Number(s.revenueInr).toLocaleString("en-IN")}</b>`;
+    const prods=await api("/api/admin/products");
+    $("prodRows").innerHTML=prods.map(p=>`<tr><td>${p.id}</td><td>${p.name}<br><small style="color:var(--muted)">${p.slug}</small></td><td>₹${p.price_inr}</td><td>${p.active?"✅":"❌"}</td><td><button class="sec" onclick="toggleActive(${p.id},${p.active})">Toggle</button></td></tr>`).join("");
+    const ords=await api("/api/admin/orders");
+    $("ordRows").innerHTML=ords.map(o=>`<tr><td>${o.ref}</td><td>${o.email}</td><td>₹${o.total_inr}</td><td>${o.status}</td><td>${o.created_at}</td></tr>`).join("")||`<tr><td colspan="5">No orders yet</td></tr>`;
+  }catch(e){ showErr(e.message); }
+}
+async function createProduct(ev){
+  ev.preventDefault();
+  const body={
+    name:$("pName").value.trim(), slug:$("pSlug").value.trim(), description:$("pDesc").value.trim(),
+    priceInr:Number($("pPrice").value), mrpInr:Number($("pMrp").value), currency:$("pCurrency").value,
+    emoji:$("pEmoji").value.trim()||"📚", grad:$("pGrad").value.trim(), tag:$("pTag").value.trim(),
+    hours:$("pHours").value.trim(), lessons:$("pLessons").value.trim(),
+    downloadUrl:$("pUrl").value.trim(), active:1, sortOrder:Number($("pSort").value||99)
+  };
+  try{ await api("/api/admin/products",{method:"POST",body:JSON.stringify(body)}); showOk("Product created"); $("pForm").reset(); loadAll(); }
+  catch(e){ showErr(e.message); }
+  return false;
+}
+async function toggleActive(id, cur){
+  try{
+    const prods=await api("/api/admin/products");
+    const p=prods.find(x=>x.id===id); if(!p) return;
+    await api("/api/admin/products/"+id,{method:"PUT",body:JSON.stringify({
+      name:p.name, slug:p.slug, description:p.description, priceInr:p.price_inr, mrpInr:p.mrp_inr,
+      currency:p.currency, emoji:p.emoji, grad:p.grad, tag:p.tag, hours:p.hours, lessons:p.lessons,
+      downloadUrl:p.download_url, active:cur?0:1, sortOrder:p.sort_order
+    })});
+    loadAll();
+  }catch(e){ showErr(e.message); }
+}
+if(token()){ $("panel").style.display="block"; $("loginCard").style.display="none"; loadAll(); }
+</script>
+</body>
+</html>

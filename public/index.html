@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LearnLoot Vault — Courses, Notes &amp; Download Links</title>
+<meta name="description" content="Student-friendly courses and study materials. Pay by UPI/Card and get instant download links.">
+<style>
+:root{
+  --bg:#0f1115; --card:#1a1d24; --card2:#232733; --line:#2e3342;
+  --ink:#f1f3f8; --muted:#9aa3b5; --accent:#ffb703; --accent2:#4cc9f0;
+  --green:#2ecc71; --pink:#ff5d8f; --violet:#9b5de5;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:'Segoe UI',system-ui,sans-serif;line-height:1.55}
+a{color:inherit;text-decoration:none}
+.top{position:sticky;top:0;z-index:10;background:#0f1115e6;backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top-in{max-width:1150px;margin:auto;display:flex;align-items:center;justify-content:space-between;padding:12px 16px}
+.logo{font-size:22px;font-weight:900;letter-spacing:.5px}
+.logo b{color:var(--accent)}
+.logo span{color:var(--accent2)}
+.cart-btn{background:var(--card2);border:1px solid var(--line);color:var(--ink);padding:9px 16px;border-radius:999px;cursor:pointer;font-weight:700;font-size:15px}
+.cart-btn:hover{border-color:var(--accent)}
+.hero{max-width:1150px;margin:auto;padding:38px 16px 10px;text-align:center}
+.hero h1{font-size:clamp(28px,5vw,46px);font-weight:900}
+.hero h1 em{color:var(--accent);font-style:normal}
+.hero p{color:var(--muted);margin-top:10px;font-size:17px}
+.badges{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:18px}
+.badge{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-size:13px;color:var(--muted)}
+.badge b{color:var(--accent2)}
+.grid{max-width:1150px;margin:auto;padding:26px 16px 10px;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:.2s}
+.card:hover{transform:translateY(-4px);border-color:var(--accent)}
+.thumb{height:150px;display:flex;align-items:center;justify-content:center;font-size:52px;position:relative}
+.thumb .tag{position:absolute;top:12px;left:12px;background:#000000aa;color:#fff;font-size:12px;font-weight:800;padding:5px 10px;border-radius:999px}
+.body{padding:16px 18px 18px;display:flex;flex-direction:column;flex:1}
+.body h3{font-size:19px;line-height:1.35}
+.body p{color:var(--muted);font-size:14px;margin-top:7px;flex:1}
+.meta{display:flex;gap:14px;font-size:13px;color:var(--muted);margin-top:11px;flex-wrap:wrap}
+.price-row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:14px}
+.price{font-size:24px;font-weight:900;color:var(--accent)}
+.price small{color:var(--muted);text-decoration:line-through;font-weight:600;font-size:15px;margin-right:8px}
+.off{background:#2ecc7126;color:var(--green);font-size:12px;font-weight:800;padding:3px 8px;border-radius:8px;margin-left:8px;white-space:nowrap}
+.buy-btn{background:var(--accent);color:#111;border:none;font-weight:900;font-size:15px;padding:12px 20px;border-radius:12px;cursor:pointer}
+.buy-btn:hover{filter:brightness(1.08)}
+.incart{background:var(--green)!important;color:#fff!important}
+.section{max-width:1150px;margin:auto;padding:30px 16px}
+.section h2{font-size:26px;font-weight:900;margin-bottom:14px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.step{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.step .n{width:34px;height:34px;background:var(--accent);color:#111;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900;margin-bottom:10px}
+.step h4{margin-bottom:6px}
+.step p{color:var(--muted);font-size:14px}
+.faq details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:10px}
+.faq summary{cursor:pointer;font-weight:700}
+.faq p{color:var(--muted);margin-top:8px;font-size:14px}
+footer{border-top:1px solid var(--line);margin-top:30px;padding:26px 16px;text-align:center;color:var(--muted);font-size:14px}
+.drawer{position:fixed;top:0;right:-430px;width:min(400px,94vw);height:100%;background:#141720;z-index:50;transition:.3s;box-shadow:-10px 0 40px #000;display:flex;flex-direction:column;border-left:1px solid var(--line)}
+.drawer.open{right:0}
+.drawer-head{display:flex;justify-content:space-between;align-items:center;padding:16px;border-bottom:1px solid var(--line)}
+.drawer-head h3{font-size:19px}
+.close-btn{background:none;border:none;color:var(--muted);font-size:26px;cursor:pointer}
+.items{flex:1;overflow:auto;padding:12px 16px}
+.item{display:flex;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:10px}
+.item .ic{font-size:28px}
+.item h5{font-size:14px;line-height:1.3}
+.item .rm{background:none;border:none;color:var(--pink);cursor:pointer;font-weight:700;font-size:13px;margin-top:5px}
+.item .pr{margin-left:auto;font-weight:900;color:var(--accent);white-space:nowrap}
+.empty{text-align:center;color:var(--muted);padding:40px 10px}
+.drawer-foot{border-top:1px solid var(--line);padding:16px}
+.total-row{display:flex;justify-content:space-between;font-size:18px;font-weight:900;margin-bottom:12px}
+.co-input{width:100%;background:var(--card);border:1px solid var(--line);border-radius:10px;color:var(--ink);padding:12px;margin-bottom:10px;font-size:15px}
+.checkout-btn{width:100%;background:var(--green);color:#fff;border:none;font-weight:900;font-size:17px;padding:15px;border-radius:12px;cursor:pointer}
+.overlay{position:fixed;inset:0;background:#000a;z-index:40;display:none}
+.overlay.show{display:block}
+.success-box{text-align:center;padding:26px 10px}
+.success-box .big{font-size:54px}
+.dl-link{display:block;background:var(--card2);border:1px dashed var(--accent);color:var(--accent2);border-radius:10px;padding:11px;margin:8px 0;font-size:14px;word-break:break-all}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%) translateY(80px);background:var(--green);color:#fff;font-weight:800;padding:13px 22px;border-radius:999px;z-index:60;transition:.3s;box-shadow:0 10px 30px #0008}
+.toast.show{transform:translateX(-50%) translateY(0)}
+html{-webkit-text-size-adjust:100%}
+img,svg,video{max-width:100%;height:auto}
+button,a,input,summary{-webkit-tap-highlight-color:transparent}
+@media(hover:none) and (pointer:coarse){
+  .card:hover{transform:none}
+  .buy-btn{min-height:48px}
+  .cart-btn{min-height:44px}
+  .co-input{font-size:16px;min-height:48px}
+  .checkout-btn{min-height:52px}
+}
+@media(max-width:768px){
+  .top-in{padding:10px 12px}
+  .logo{font-size:19px}
+  .hero{padding:26px 14px 6px}
+  .hero p{font-size:15px}
+  .grid{grid-template-columns:1fr;gap:14px;padding:20px 12px 6px}
+  .thumb{height:130px;font-size:44px}
+  .body{padding:14px 14px 16px}
+  .body h3{font-size:17px}
+  .section{padding:24px 14px}
+  .section h2{font-size:22px}
+  .steps{grid-template-columns:1fr}
+  .price{font-size:21px}
+  .buy-btn{padding:12px 16px}
+  .drawer{width:100vw;right:-100vw}
+  .drawer.open{right:0}
+  .drawer-foot{padding-bottom:calc(18px + env(safe-area-inset-bottom))}
+  .toast{width:calc(100vw - 32px);text-align:center}
+  .faq details{padding:12px 14px}
+}
+@media(min-width:769px) and (max-width:1024px){
+  .grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(min-width:1025px){
+  .grid{grid-template-columns:repeat(3,1fr)}
+}
+@media(max-width:1024px){
+  .card:hover{transform:none}
+}
+.auth-btn{background:none;border:1px solid var(--line);color:var(--ink);padding:9px 14px;border-radius:999px;cursor:pointer;font-weight:700;font-size:14px}
+.auth-btn:hover{border-color:var(--accent)}
+.top-actions{display:flex;gap:8px;align-items:center}
+.modal{position:fixed;inset:0;background:#000c;z-index:70;display:none;align-items:center;justify-content:center;padding:16px}
+.modal.show{display:flex}
+.modal-box{background:#141720;border:1px solid var(--line);border-radius:18px;width:min(420px,100%);padding:24px;max-height:90vh;overflow:auto}
+.modal-box h3{margin-bottom:6px;font-size:22px}
+.modal-box p{color:var(--muted);font-size:14px;margin-bottom:14px}
+.modal-box .co-input{margin-bottom:12px}
+.modal-tabs{display:flex;gap:8px;margin-bottom:14px}
+.modal-tabs button{flex:1;background:var(--card2);border:1px solid var(--line);color:var(--muted);padding:11px;border-radius:10px;cursor:pointer;font-weight:800}
+.modal-tabs button.active{background:var(--accent);color:#111;border-color:var(--accent)}
+.err{background:#ff5d8f26;color:#ff8fb0;border:1px solid #ff5d8f66;padding:10px 12px;border-radius:10px;font-size:14px;margin-bottom:12px;display:none}
+.ok{background:#2ecc7126;color:#7fe6a8;border:1px solid #2ecc7166;padding:10px 12px;border-radius:10px;font-size:14px;margin-bottom:12px;display:none}
+.top-in{flex-wrap:wrap;gap:10px}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="top-in">
+    <div class="logo">Learn<b>Loot</b> <span>Vault</span></div>
+    <div class="top-actions">
+      <span id="userChip" style="display:none;color:var(--muted);font-size:14px"></span>
+      <button class="auth-btn" id="authBtn" onclick="openAuth()">Login / Sign up</button>
+      <button class="cart-btn" onclick="openCart()">🛒 Cart (<span id="cartCount">0</span>)</button>
+    </div>
+  </div>
+</header>
+
+<div class="modal" id="authModal">
+  <div class="modal-box">
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <h3 id="authTitle">Welcome back</h3>
+      <button class="close-btn" onclick="closeAuth()">×</button>
+    </div>
+    <p id="authSub">Sign in to view your orders and downloads.</p>
+    <div class="err" id="authErr"></div>
+    <div class="ok" id="authOk"></div>
+    <div class="modal-tabs">
+      <button id="tabLogin" class="active" onclick="setAuthMode('login')">Login</button>
+      <button id="tabSignup" onclick="setAuthMode('signup')">Sign up</button>
+    </div>
+    <input class="co-input" id="authName" placeholder="Your name (sign up only)" style="display:none">
+    <input class="co-input" id="authEmail" type="email" placeholder="Email">
+    <input class="co-input" id="authPass" type="password" placeholder="Password (8+ characters)">
+    <button class="checkout-btn" id="authSubmit" onclick="submitAuth()">Login</button>
+    <button class="auth-btn" id="logoutBtn" onclick="logout()" style="width:100%;margin-top:10px;display:none">Logout</button>
+  </div>
+</div>
+
+<section class="hero">
+  <h1>A treasure trove of <em>learning</em>, at student-friendly prices!</h1>
+  <p>Courses, notes and study packs — pay once and get instant download links. Built for student budgets.</p>
+  <div class="badges">
+    <span class="badge">⚡ <b>Instant</b> download link</span>
+    <span class="badge">💳 UPI / Card / NetBanking</span>
+    <span class="badge">🌍 <b>International cards</b> accepted — Visa, Mastercard, Amex</span>
+    <span class="badge">💱 Prices in <b id="curLabel">INR (₹)</b> — <button onclick="toggleCurrency()" style="background:none;border:none;color:var(--accent2);cursor:pointer;font-weight:800">USD ($)</button></span>
+    <span class="badge">🔒 Safe payment</span>
+    <span class="badge">🎓 Built for students</span>
+  </div>
+</section>
+
+<main>
+  <div class="grid" id="productGrid"></div>
+
+  <section class="section" style="padding-bottom:4px">
+    <h2>🌍 Global Packs — Priced in USD for International Buyers</h2>
+    <p style="color:var(--muted);font-size:15px">English-language packs for customers worldwide. Pay with any international card — get your download link instantly.</p>
+  </section>
+  <div class="grid" id="usdGrid" style="padding-top:14px"></div>
+
+  <section class="section">
+    <h2>How do I get my download? (3 easy steps)</h2>
+    <div class="steps">
+      <div class="step"><div class="n">1</div><h4>Pick a product and add it to cart</h4><p>Tap "Add to Cart" on any course or pack. You can buy multiple items together.</p></div>
+      <div class="step"><div class="n">2</div><h4>Pay by UPI or card</h4><p>Use PhonePe, GPay, Paytm UPI, or any debit/credit card — whichever is easiest.</p></div>
+      <div class="step"><div class="n">3</div><h4>Get your download link instantly</h4><p>As soon as payment confirms, your link appears on screen and on email. Download anytime.</p></div>
+    </div>
+  </section>
+
+  <section class="section faq">
+    <h2>Frequently asked questions</h2>
+    <details><summary>When will I get my download link after payment?</summary><p>It appears on screen right after payment confirms, and is also sent to the email you entered at checkout. Please check your spam folder too.</p></details>
+    <details><summary>How long is my download link valid?</summary><p>Your link never expires. Download anytime — there is no expiry.</p></details>
+    <details><summary>Can I download on my phone too?</summary><p>Yes — open the link on phone, laptop or tablet and download.</p></details>
+    <details><summary>What is the refund policy?</summary><p>If payment succeeded but no link arrives, email support — we will resend a fresh link or refund you.</p></details>
+    <details><summary>Is this pirated content?</summary><p>No. All material is our own or properly licensed. Every product is prepared with care.</p></details>
+  </section>
+</main>
+
+<footer>
+  <p><b>LearnLoot Vault</b> — Affordable, honest study material for students.</p>
+  <p style="margin-top:6px">Payment: UPI • Cards (Visa/Mastercard/Amex) • NetBanking • International cards welcome &nbsp;|&nbsp; Support: support@learnlootvault.in</p>
+  <p style="margin-top:6px">🌍 Shipping worldwide (digital delivery) • Prices shown in INR — USD toggle available</p>
+  <p style="margin-top:6px">© 2026 LearnLoot Vault. All rights reserved.</p>
+</footer>
+
+<div class="overlay" id="overlay" onclick="closeCart()"></div>
+<aside class="drawer" id="drawer">
+  <div class="drawer-head">
+    <h3>🛒 Your Cart</h3>
+    <button class="close-btn" onclick="closeCart()">×</button>
+  </div>
+  <div class="items" id="cartItems"></div>
+  <div class="drawer-foot" id="drawerFoot" style="display:none">
+    <input class="co-input" id="buyerName" placeholder="Your name">
+    <input class="co-input" id="buyerEmail" type="email" placeholder="Email (download link goes here)">
+    <div class="total-row"><span>Total</span><span id="cartTotal">₹0</span></div>
+    <button class="checkout-btn" onclick="checkout()">💳 Pay with UPI / Card</button>
+    <p style="text-align:center;color:var(--muted);font-size:12px;margin-top:9px">🔒 100% secure payment • Instant download link<br>🌍 International cards (Visa/Mastercard/Amex) accepted • Invoice + FIRS provided</p>
+  </div>
+</aside>
+
+<div class="toast" id="toast">✅ Added to cart!</div>
+
+<script src="https://sdk.cashfree.com/js/v3/cashfree.js"></script>
+<script>
+let CUR = "INR";
+const FX = 83;
+let PRODUCTS = [];
+let USD_PRODUCTS = [];
+let ALL_PRODUCTS = [];
+let cart = [];
+
+function authHeaders(){
+  const t = localStorage.getItem("llv_token");
+  return t ? { "Content-Type": "application/json", "Authorization": "Bearer " + t } : { "Content-Type": "application/json" };
+}
+function fmt(n){
+  if(n === 0) return CUR === "INR" ? "₹0" : "$0";
+  if(CUR === "INR") return "₹" + Number(n).toLocaleString("en-IN");
+  return "$" + (Number(n)/FX).toFixed(2);
+}
+function fmtUsd(u){
+  if(CUR === "USD") return "$" + Number(u).toFixed(2);
+  return "₹" + Math.round(Number(u)*FX).toLocaleString("en-IN");
+}
+function priceInr(p){ return Number(p.priceInr); }
+function offPctP(p){ return p.mrpInr ? Math.round((1 - p.priceInr/p.mrpInr)*100) : 0; }
+function toggleCurrency(){
+  CUR = CUR === "INR" ? "USD" : "INR";
+  document.getElementById("curLabel").textContent = CUR === "INR" ? "INR (₹)" : "USD ($)";
+  renderProducts(); syncCartUI();
+}
+function findProduct(id){ return ALL_PRODUCTS.find(p => p.id === id); }
+
+function productCardHTML(p){
+  const isUsd = p.currency === "USD";
+  const priceTxt = isUsd ? fmtUsd(p.priceInr/FX) : fmt(p.priceInr);
+  const mrpTxt = isUsd ? fmtUsd(p.mrpInr/FX) : fmt(p.mrpInr);
+  const pct = offPctP(p);
+  return `<article class="card">
+      <div class="thumb" style="background:${p.grad}">
+        <span class="tag">${p.tag || ""}</span><span>${p.emoji || "📚"}</span>
+      </div>
+      <div class="body">
+        <h3>${p.name}</h3><p>${p.description}</p>
+        <div class="meta"><span>⏱️ ${p.hours || ""}</span><span>📺 ${p.lessons || ""}</span><span>♾️ Lifetime access</span></div>
+        <div class="price-row">
+          <div class="price"><small>${mrpTxt}</small> ${priceTxt}${pct > 0 ? `<span class="off">${pct}% OFF</span>` : ""}</div>
+          <button class="buy-btn" id="btn-${p.id}" onclick="toggleCart(${p.id})">Add to Cart</button>
+        </div>
+      </div>
+    </article>`;
+}
+function renderProducts(){
+  document.getElementById("productGrid").innerHTML = PRODUCTS.map(productCardHTML).join("");
+  document.getElementById("usdGrid").innerHTML = USD_PRODUCTS.map(productCardHTML).join("");
+}
+async function loadProducts(){
+  try{
+    const res = await fetch("/api/products");
+    const data = await res.json();
+    if(!res.ok) throw new Error(data.error || "Could not load products");
+    PRODUCTS = data.filter(p => p.currency !== "USD");
+    USD_PRODUCTS = data.filter(p => p.currency === "USD");
+    ALL_PRODUCTS = data;
+    renderProducts(); syncCartUI();
+  }catch(e){
+    document.getElementById("productGrid").innerHTML = `<p style="color:var(--pink);padding:20px">Could not load products: ${e.message}</p>`;
+  }
+}
+
+// ---------- Auth UI ----------
+let authMode = "login";
+function openAuth(){
+  document.getElementById("authModal").classList.add("show");
+  const has = !!localStorage.getItem("llv_token");
+  document.getElementById("logoutBtn").style.display = has ? "block" : "none";
+}
+function closeAuth(){ document.getElementById("authModal").classList.remove("show"); }
+function setAuthMode(m){
+  authMode = m;
+  document.getElementById("tabLogin").classList.toggle("active", m === "login");
+  document.getElementById("tabSignup").classList.toggle("active", m === "signup");
+  document.getElementById("authName").style.display = m === "signup" ? "block" : "none";
+  document.getElementById("authTitle").textContent = m === "signup" ? "Create your account" : "Welcome back";
+  document.getElementById("authSub").textContent = m === "signup" ? "Create an account in a minute and keep your orders saved." : "Sign in to view your orders and downloads.";
+  document.getElementById("authSubmit").textContent = m === "signup" ? "Sign up" : "Login";
+  hideAuthMsg();
+}
+function showAuthErr(msg){
+  const e = document.getElementById("authErr");
+  e.textContent = msg; e.style.display = "block";
+  document.getElementById("authOk").style.display = "none";
+}
+function showAuthOk(msg){
+  const e = document.getElementById("authOk");
+  e.textContent = msg; e.style.display = "block";
+  document.getElementById("authErr").style.display = "none";
+}
+function hideAuthMsg(){
+  document.getElementById("authErr").style.display = "none";
+  document.getElementById("authOk").style.display = "none";
+}
+async function submitAuth(){
+  const email = document.getElementById("authEmail").value.trim();
+  const pass = document.getElementById("authPass").value;
+  const name = document.getElementById("authName").value.trim();
+  hideAuthMsg();
+  try{
+    let res, data;
+    if(authMode === "signup"){
+      if(name.length < 2) return showAuthErr("Please enter your name");
+      res = await fetch("/api/auth/register", { method:"POST", headers:{ "Content-Type":"application/json" }, body: JSON.stringify({ name, email, password: pass }) });
+    }else{
+      res = await fetch("/api/auth/login", { method:"POST", headers:{ "Content-Type":"application/json" }, body: JSON.stringify({ email, password: pass }) });
+    }
+    data = await res.json();
+    if(!res.ok) throw new Error(data.error || "Login fail");
+    localStorage.setItem("llv_token", data.token);
+    updateAuthUI(data.user);
+    closeAuth();
+    showToast("✅ Login ho gaya, " + (data.user.name || ""));
+  }catch(e){ showAuthErr(e.message); }
+}
+async function logout(){
+  localStorage.removeItem("llv_token");
+  updateAuthUI(null);
+  closeAuth();
+  showToast("Logged out");
+}
+function updateAuthUI(user){
+  const btn = document.getElementById("authBtn");
+  const chip = document.getElementById("userChip");
+  if(user){
+    btn.textContent = "My Account";
+    chip.style.display = "inline";
+    chip.textContent = "👤 " + (user.name || user.email || "");
+    const n = document.getElementById("buyerName"); if(n && !n.value) n.value = user.name || "";
+    const em = document.getElementById("buyerEmail"); if(em && !em.value) em.value = user.email || "";
+  }else{
+    btn.textContent = "Login / Sign up";
+    chip.style.display = "none";
+  }
+}
+async function loadMe(){
+  const t = localStorage.getItem("llv_token");
+  if(!t) return;
+  try{
+    const res = await fetch("/api/me", { headers: authHeaders() });
+    const data = await res.json();
+    if(res.ok) updateAuthUI(data.user);
+    else localStorage.removeItem("llv_token");
+  }catch(e){}
+}
+
+function toggleCart(id){
+  const i = cart.indexOf(id);
+  if(i >= 0){ cart.splice(i,1); showToast("Removed from cart"); }
+  else{ cart.push(id); showToast("✅ Added to cart!"); }
+  syncCartUI();
+}
+
+function syncCartUI(){
+  document.getElementById("cartCount").textContent = cart.length;
+  ALL_PRODUCTS.forEach(p => {
+    const b = document.getElementById("btn-" + p.id);
+    if(!b) return;
+    const inCart = cart.includes(p.id);
+    b.textContent = inCart ? "✓ In Cart" : "Add to Cart";
+    b.classList.toggle("incart", inCart);
+  });
+  const box = document.getElementById("cartItems");
+  const foot = document.getElementById("drawerFoot");
+  if(cart.length === 0){
+    box.innerHTML = `<div class="empty">🛒<br><br>Your cart is empty.<br>Pick a course above!</div>`;
+    foot.style.display = "none";
+    return;
+  }
+  foot.style.display = "block";
+  let totalInr = 0;
+  box.innerHTML = cart.map(id => {
+    const p = findProduct(id);
+    totalInr += priceInr(p);
+    const pr = p.currency === "USD" ? fmtUsd(p.priceInr/FX) : fmt(p.priceInr);
+    return `<div class="item"><span class="ic">${p.emoji || ""}</span>
+      <div><h5>${p.name}</h5><button class="rm" onclick="toggleCart(${p.id})">Remove</button></div>
+      <span class="pr">${pr}</span></div>`;
+  }).join("");
+  document.getElementById("cartTotal").textContent = fmt(totalInr);
+}
+
+function openCart(){
+  document.getElementById("drawer").classList.add("open");
+  document.getElementById("overlay").classList.add("show");
+}
+function closeCart(){
+  document.getElementById("drawer").classList.remove("open");
+  document.getElementById("overlay").classList.remove("show");
+}
+function showToast(msg){
+  const t = document.getElementById("toast");
+  t.textContent = msg;
+  t.classList.add("show");
+  setTimeout(() => t.classList.remove("show"), 1800);
+}
+
+async function checkout(){
+  const email = document.getElementById("buyerEmail").value.trim();
+  const name = document.getElementById("buyerName").value.trim();
+  if(cart.length === 0){ showToast("Add something to cart first!"); return; }
+  if(!name){ showToast("Please enter your name"); document.getElementById("buyerName").focus(); return; }
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){ showToast("Enter a valid email — your link goes there"); document.getElementById("buyerEmail").focus(); return; }
+  const btn = document.querySelector(".checkout-btn");
+  const oldTxt = btn.textContent;
+  btn.disabled = true; btn.textContent = "Opening payment page...";
+  try{
+    const res = await fetch("/api/orders", {
+      method: "POST", headers: authHeaders(),
+      body: JSON.stringify({ name, email, productIds: cart, currency: CUR })
+    });
+    const data = await res.json();
+    if(!res.ok) throw new Error(data.error || "Order could not be created");
+    if(!data.paymentSessionId) throw new Error("Payment session missing. Check Cashfree keys (.env)");
+    const cashfree = Cashfree({ mode: "sandbox" });
+    const result = await cashfree.checkout({
+      paymentSessionId: data.paymentSessionId,
+      redirectTarget: "_self",
+      onSuccess: async () => { await pollOrder(data.ref); },
+      onFailure: () => { showToast("Payment cancel ho gaya"); btn.disabled = false; btn.textContent = oldTxt; },
+      onError: (e) => { showToast("Payment error: " + (e.message || "try again")); btn.disabled = false; btn.textContent = oldTxt; }
+    });
+    localStorage.setItem("llv_last_ref", data.ref);
+    showToast("Payment page opened...");
+  }catch(e){
+    showToast(e.message);
+    btn.disabled = false; btn.textContent = oldTxt;
+  }
+}
+async function pollOrder(ref){
+  const box = document.getElementById("cartItems");
+  box.innerHTML = `<div class="empty">⏳ Payment confirm ho raha hai...<br>Please wait, do not close this page.</div>`;
+  for(let i=0;i<10;i++){
+    try{
+      const res = await fetch("/api/orders/" + ref + "/status");
+      const data = await res.json();
+      if(data.status === "paid"){
+        const links = (data.downloads || []).map(d =>
+          `<div style="text-align:left"><b>${d.emoji || ""} ${d.name}</b><a class="dl-link" href="/api/downloads/${d.token}" target="_blank">⬇️ Download now</a></div>`
+        ).join("");
+        box.innerHTML = `<div class="success-box"><div class="big">🎉</div>
+          <h3 style="margin:10px 0">Payment successful!</h3>
+          <p style="color:var(--muted)">Download links ${""} email par bhi bhej diye hain.</p>
+          <div style="margin-top:16px">${links}</div></div>`;
+        cart = [];
+        document.getElementById("cartCount").textContent = "0";
+        document.getElementById("drawerFoot").style.display = "none";
+        ALL_PRODUCTS.forEach(p => {
+          const b = document.getElementById("btn-" + p.id);
+          if(b){ b.textContent = "Add to Cart"; b.classList.remove("incart"); }
+        });
+        return;
+      }
+      if(data.status === "failed") break;
+    }catch(e){}
+    await new Promise(r => setTimeout(r, 2000));
+  }
+  box.innerHTML = `<div class="empty">⚠️ Payment is not confirmed yet.<br>Check your order status shortly, or write to support. Ref: <b>${ref}</b></div>`;
+}
+
+(async function init(){
+  await loadProducts();
+  await loadMe();
+  syncCartUI();
+  const ref = localStorage.getItem("llv_last_ref");
+  const params = new URLSearchParams(location.search);
+  const retRef = params.get("order_id") || ref;
+  if(retRef && params.get("order_id")){
+    openCart();
+    pollOrder(retRef);
+  }
+})();
+</script>
+</body>
+</html>

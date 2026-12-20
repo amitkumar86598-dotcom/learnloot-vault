@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Payment Status — LearnLoot Vault</title>
+<style>
+body{background:#0f1115;color:#f1f3f8;font-family:'Segoe UI',system-ui,sans-serif;display:flex;align-items:center;justify-content:center;min-height:100vh;margin:0;padding:16px}
+.box{background:#1a1d24;border:1px solid #2e3342;border-radius:18px;padding:28px;max-width:520px;width:100%;text-align:center}
+h1{margin:0 0 8px;font-size:24px}
+p{color:#9aa3b5}
+.dl{display:block;background:#232733;border:1px dashed #ffb703;color:#4cc9f0;border-radius:10px;padding:12px;margin:10px 0;text-decoration:none;font-weight:700}
+.btn{display:inline-block;margin-top:14px;background:#ffb703;color:#111;padding:12px 22px;border-radius:12px;font-weight:900;text-decoration:none}
+</style>
+</head>
+<body>
+<div class="box">
+  <h1 id="title">⏳ Checking your payment...</h1>
+  <p id="msg">Please wait, do not close this page.</p>
+  <div id="links"></div>
+  <a class="btn" href="/">← Shop par wapas</a>
+</div>
+<script>
+const params = new URLSearchParams(location.search);
+const ref = params.get("order_id");
+async function check(){
+  if(!ref){ document.getElementById("title").textContent = "Order ID not found"; return; }
+  for(let i=0;i<12;i++){
+    try{
+      const res = await fetch("/api/orders/" + ref + "/status");
+      const d = await res.json();
+      if(d.status === "paid"){
+        document.getElementById("title").textContent = "🎉 Payment successful!";
+        document.getElementById("msg").textContent = "Your download links are ready. They have also been emailed to you.";
+        document.getElementById("links").innerHTML = (d.downloads||[]).map(x =>
+          `<a class="dl" href="/api/downloads/${x.token}" target="_blank">⬇️ ${x.emoji||""} ${x.name}</a>`
+        ).join("");
+        return;
+      }
+      if(d.status === "failed") break;
+    }catch(e){}
+    await new Promise(r=>setTimeout(r,2000));
+  }
+  document.getElementById("title").textContent = "⚠️ Payment is pending";
+  document.getElementById("msg").textContent = "Your payment may still be processing. Refresh this page in a while, or write to support with your order ref: " + ref;
+}
+check();
+</script>
+</body>
+</html>
